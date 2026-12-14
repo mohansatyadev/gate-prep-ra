@@ -34,6 +34,8 @@ data class PrepSettings(
     val targetDate: Long? = null,
     /** Approximate marks per subject id, used for the marks-weighted score. */
     val weights: Map<String, Double> = emptyMap(),
+    /** Play a sound when a subtopic is ticked. */
+    val tickSound: Boolean = true,
 )
 
 data class ProgressState(
@@ -79,6 +81,7 @@ object ProgressJson {
             s.settings.examDate?.let { put("examDate", it) }
             s.settings.targetDate?.let { put("targetDate", it) }
             put("weights", JSONObject().apply { s.settings.weights.forEach { (id, w) -> put(id, w) } })
+            put("tickSound", s.settings.tickSound)
         })
         return root.toString(2)
     }
@@ -122,6 +125,7 @@ object ProgressJson {
                 examDate = if (o.has("examDate")) o.getLong("examDate") else null,
                 targetDate = if (o.has("targetDate")) o.getLong("targetDate") else null,
                 weights = weights,
+                tickSound = o.optBoolean("tickSound", true),
             )
         } ?: PrepSettings()
         return ProgressState(covered, topics, attachments, settings)

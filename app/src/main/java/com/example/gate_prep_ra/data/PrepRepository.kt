@@ -91,6 +91,8 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
 
     fun setTargetDate(day: Long?) = update { it.copy(settings = it.settings.copy(targetDate = day)) }
 
+    fun setTickSound(on: Boolean) = update { it.copy(settings = it.settings.copy(tickSound = on)) }
+
     fun setWeight(subjectId: String, marks: Double?) = update { s ->
         val weights = if (marks == null || marks <= 0.0) s.settings.weights - subjectId
         else s.settings.weights + (subjectId to marks)

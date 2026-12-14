@@ -31,7 +31,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-class AppViewModel(private val repo: PrepRepository) : ViewModel() {
+class AppViewModel(private val repo: PrepRepository, private val sounds: SoundEffects) : ViewModel() {
 
     val syllabus: Syllabus = repo.syllabus
     val state: StateFlow<ProgressState> = repo.state
@@ -69,11 +69,27 @@ class AppViewModel(private val repo: PrepRepository) : ViewModel() {
         return today.value
     }
 
-    fun setSubtopicCovered(subtopicId: String, covered: Boolean) =
+    fun setSubtopicCovered(subtopicId: String, covered: Boolean) {
+        val newlyTicked = covered && subtopicId !in repo.state.value.covered
         repo.setCovered(subtopicId, covered, currentDay())
+        if (newlyTicked) playTickSound()
+    }
 
-    fun setTopicCovered(topic: Topic, covered: Boolean) =
+    fun setTopicCovered(topic: Topic, covered: Boolean) {
+        val s = repo.state.value
+        val newlyTicked = covered && topic.subtopics.any { it.id !in s.covered }
         repo.setTopicCovered(topic, covered, currentDay())
+        if (newlyTicked) playTickSound()
+    }
+
+    private fun playTickSound() {
+        if (repo.state.value.settings.tickSound) sounds.playSubtopicDone()
+    }
+
+    fun setTickSound(on: Boolean) {
+        repo.setTickSound(on)
+        if (on) sounds.playSubtopicDone() // let the user hear what they turned on
+    }
 
     fun toggleRevisedToday(topicId: String) = repo.toggleRevisedToday(topicId, currentDay())
 
@@ -138,7 +154,8 @@ class AppViewModel(private val repo: PrepRepository) : ViewModel() {
     companion object {
         val Factory = viewModelFactory {
             initializer {
-                AppViewModel((this[APPLICATION_KEY] as PrepApplication).repository)
+                val app = this[APPLICATION_KEY] as PrepApplication
+                AppViewModel(app.repository, app.sounds)
             }
         }
     }
