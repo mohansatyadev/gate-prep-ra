@@ -117,7 +117,7 @@ Installing over the existing app **keeps** your ticks, notes and files.
 ## Your data
 
 - Everything is stored inside the app on your phone. There are no accounts, no internet access and no tracking.
-- **Settings › Backup** **Export backup** saves progress, notes, photos and PDFs to one `.zip` file, and **Restore** brings it back.
+- In **Settings › Backup**, **Export backup** saves progress, notes, photos and PDFs to one `.zip` file, and **Restore** brings it back.
 - Android's automatic Google backup saves your progress and notes, but **not** photos and PDFs. These are left out to stay under Android's 25 MB backup limit. Use the in-app backup to keep your files.
 
 ## For developers
