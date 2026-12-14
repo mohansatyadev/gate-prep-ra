@@ -1,3 +1,5 @@
+<img src="docs/icon.png" alt="GATE Prep icon" width="96" align="right">
+
 # GATE Prep
 
 An Android app for tracking syllabus coverage for **GATE 2027**, for two papers:
@@ -45,9 +47,8 @@ There is no Play Store listing. The quickest way is to download the ready-built 
 
 ### Quick install: download the APK
 
-1. On your phone, open the [latest release](https://github.com/mohansatyadev/gate-prep-ra/releases/latest)
-   in a browser where you're signed in to GitHub. The repository is private, so the file only appears when you're signed in.
-2. Under **Assets**, tap the `.apk` file (for example `gate-ra-prep-v1.0.apk`) to download it.
+1. On your phone, open the [latest release](https://github.com/mohansatyadev/gate-prep-ra/releases/latest) in any browser.
+2. Under **Assets**, tap the `.apk` file (for example `gate-prep-v1.3.apk`) to download it.
 3. Open the downloaded file and tap **Install**.
    - If Android asks, allow your browser or Files app to **install unknown apps**.
    - If Play Protect warns that it doesn't recognise the app, choose **Install anyway**.
@@ -61,17 +62,6 @@ as long as both were built on the same computer. If Android reports a signature 
 Build the app on your computer and install it on your phone. Pick **one** of options A, B and C below.
 
 #### 1. Get the code
-
-This repository is private, so sign in to GitHub first.
-
-With the [GitHub CLI](https://cli.github.com/):
-
-```sh
-gh auth login
-gh repo clone mohansatyadev/gate-prep-ra
-```
-
-Or with plain git, which asks for your GitHub sign-in:
 
 ```sh
 git clone https://github.com/mohansatyadev/gate-prep-ra.git
