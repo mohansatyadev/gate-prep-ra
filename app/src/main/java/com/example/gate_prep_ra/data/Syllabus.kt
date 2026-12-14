@@ -23,22 +23,35 @@ data class Subject(
 )
 
 data class Syllabus(
+    /** Paper code, e.g. "RA" or "EE". */
+    val code: String,
+    /** Display name, e.g. "RA · Robotics and Automation". */
     val paper: String,
     val exam: String,
     val subjects: List<Subject>,
 ) {
     val topics: List<Topic> = subjects.flatMap { it.topics }
 
-    companion object {
-        const val ASSET = "syllabus_ra.json"
+    /** The paper's name without the code, e.g. "Robotics and Automation". */
+    val paperName: String get() = paper.substringAfter(" · ", paper)
 
-        fun load(context: Context, asset: String = ASSET): Syllabus =
+    val subtopicCount: Int get() = topics.sumOf { it.subtopics.size }
+
+    companion object {
+        /**
+         * Bundled papers, in the order they are offered. Subtopic ids must be unique across
+         * papers, except General Aptitude, whose ids are shared so its progress carries over.
+         */
+        val ASSETS = listOf("syllabus_ra.json", "syllabus_ee.json")
+
+        fun load(context: Context, asset: String): Syllabus =
             context.assets.open(asset).bufferedReader().use { parse(it.readText()) }
 
         fun parse(text: String): Syllabus {
             val root = JSONObject(text)
             val subjects = root.getJSONArray("subjects")
             return Syllabus(
+                code = root.getString("code"),
                 paper = root.optString("paper"),
                 exam = root.optString("exam"),
                 subjects = (0 until subjects.length()).map { i ->

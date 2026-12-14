@@ -33,13 +33,22 @@ import java.time.ZonedDateTime
 
 class AppViewModel(private val repo: PrepRepository, private val sounds: SoundEffects) : ViewModel() {
 
-    val syllabus: Syllabus = repo.syllabus
+    val papers: List<Syllabus> = repo.papers
     val state: StateFlow<ProgressState> = repo.state
 
     private val today = MutableStateFlow(LocalDate.now().toEpochDay())
 
-    val overview: StateFlow<Overview> = combine(repo.state, today) { s, day -> Stats.compute(syllabus, s, day) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, Stats.compute(syllabus, repo.state.value, today.value))
+    /** Progress for the paper the user is preparing for (each paper's progress is kept apart). */
+    val overview: StateFlow<Overview> = combine(repo.state, today) { s, day -> overviewOf(s, day) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, overviewOf(repo.state.value, today.value))
+
+    private fun overviewOf(s: ProgressState, day: Long): Overview =
+        Stats.compute(repo.syllabus(s.settings.paper), s, day)
+
+    /** The syllabus of the chosen paper. */
+    fun syllabusFor(s: ProgressState): Syllabus = repo.syllabus(s.settings.paper)
+
+    fun setPaper(code: String) = repo.setPaper(code)
 
     // A channel holds messages until the screen collects them, so a result that arrives
     // while the activity is being recreated (rotation, theme change) still gets shown.

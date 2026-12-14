@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -35,6 +37,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
@@ -54,6 +58,7 @@ import com.example.gate_prep_ra.ui.components.formatDay
 import com.example.gate_prep_ra.ui.components.formatNumber
 import com.example.gate_prep_ra.ui.components.listPadding
 import java.time.LocalDate
+import com.example.gate_prep_ra.data.Syllabus
 
 private enum class DateField { EXAM, TARGET }
 
@@ -61,10 +66,12 @@ private enum class DateField { EXAM, TARGET }
 fun SettingsScreen(
     settings: PrepSettings,
     subjects: List<Subject>,
+    papers: List<Syllabus>,
     vm: AppViewModel,
     onBack: () -> Unit,
 ) {
     var editing by rememberSaveable { mutableStateOf<DateField?>(null) }
+    var choosingPaper by rememberSaveable { mutableStateOf(false) }
     var confirmRestore by remember { mutableStateOf<Uri?>(null) }
     val listState = rememberLazyListState()
 
@@ -83,6 +90,31 @@ fun SettingsScreen(
             contentPadding = listPadding(inner),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item { SectionLabel("Exam paper") }
+            item {
+                val current = papers.firstOrNull { it.code == settings.paper }
+                AppCard {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                current?.paper ?: "Not chosen",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                "Progress for each paper is kept separately.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (papers.size > 1) TextButton(onClick = { choosingPaper = true }) { Text("Change") }
+                    }
+                }
+            }
+
             item { SectionLabel("Dates") }
             item {
                 AppCard {
@@ -186,6 +218,18 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    if (choosingPaper) {
+        PaperDialog(
+            papers = papers,
+            current = settings.paper,
+            onDismiss = { choosingPaper = false },
+            onChoose = {
+                choosingPaper = false
+                vm.setPaper(it)
+            },
+        )
     }
 
     editing?.let { field ->
@@ -305,3 +349,49 @@ private fun DatePickDialog(initialDay: Long?, onDismiss: () -> Unit, onPick: (Lo
 }
 
 private const val MILLIS_PER_DAY = 24L * 60 * 60 * 1000
+
+@Composable
+private fun PaperDialog(papers: List<Syllabus>, current: String?, onDismiss: () -> Unit, onChoose: (String) -> Unit) {
+    var selected by rememberSaveable { mutableStateOf(current) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Exam paper") },
+        text = {
+            Column {
+                Text(
+                    "Your ticks, revisions, notes and files for each paper are kept, so you can switch back " +
+                        "at any time. General Aptitude is shared by both papers.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(12.dp))
+                Column(Modifier.selectableGroup()) {
+                    papers.forEach { paper ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectable(
+                                    selected = selected == paper.code,
+                                    role = Role.RadioButton,
+                                    onClick = { selected = paper.code },
+                                )
+                                .padding(vertical = 8.dp),
+                        ) {
+                            RadioButton(selected = selected == paper.code, onClick = null)
+                            Spacer(Modifier.width(12.dp))
+                            Text(paper.paper, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { selected?.let(onChoose) },
+                enabled = selected != null && selected != current,
+            ) { Text("Switch") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}

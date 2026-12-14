@@ -20,6 +20,7 @@ class StatsTest {
     private val today = 20_000L
 
     private val syllabus = Syllabus(
+        code = "T",
         paper = "Test",
         exam = "Test",
         subjects = listOf(

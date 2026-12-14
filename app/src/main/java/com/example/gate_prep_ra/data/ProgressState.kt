@@ -36,6 +36,8 @@ data class PrepSettings(
     val weights: Map<String, Double> = emptyMap(),
     /** Play a sound when a subtopic is ticked. */
     val tickSound: Boolean = true,
+    /** Paper code being prepared for ("RA", "EE"); null until the user picks one. */
+    val paper: String? = null,
 )
 
 data class ProgressState(
@@ -82,6 +84,7 @@ object ProgressJson {
             s.settings.targetDate?.let { put("targetDate", it) }
             put("weights", JSONObject().apply { s.settings.weights.forEach { (id, w) -> put(id, w) } })
             put("tickSound", s.settings.tickSound)
+            s.settings.paper?.let { put("paper", it) }
         })
         return root.toString(2)
     }
@@ -117,6 +120,8 @@ object ProgressJson {
                 )
             }
         }.orEmpty()
+        // Data saved before EE was added has no paper: if it holds any progress, it was RA.
+        val legacyPaper = "RA".takeIf { covered.isNotEmpty() || topics.isNotEmpty() || attachments.isNotEmpty() }
         val settings = root.optJSONObject("settings")?.let { o ->
             val weights = o.optJSONObject("weights")?.let { w ->
                 w.keys().asSequence().associateWith { w.getDouble(it) }
@@ -126,8 +131,9 @@ object ProgressJson {
                 targetDate = if (o.has("targetDate")) o.getLong("targetDate") else null,
                 weights = weights,
                 tickSound = o.optBoolean("tickSound", true),
+                paper = if (o.has("paper")) o.getString("paper") else legacyPaper ?: "RA".takeIf { weights.isNotEmpty() },
             )
-        } ?: PrepSettings()
+        } ?: PrepSettings(paper = legacyPaper)
         return ProgressState(covered, topics, attachments, settings)
     }
 }

@@ -1,7 +1,11 @@
-# GATE RA Prep
+# GATE Prep
 
-An Android app for tracking syllabus coverage for **GATE 2027, Robotics and Automation (RA)**.
-It covers Part A, Part B1 and General Aptitude (Part B2 is left out).
+An Android app for tracking syllabus coverage for **GATE 2027**, for two papers:
+
+- **RA · Robotics and Automation:** Part A, Part B1 and General Aptitude (Part B2 is left out).
+- **EE · Electrical Engineering:** all 10 sections and General Aptitude.
+
+On first launch the app asks which paper you're preparing for. You can switch later in Settings.
 
 Tick subtopics as you study. A topic counts as covered only when every subtopic in it is ticked.
 Keep notes, photos and PDFs with each topic for revision.
@@ -11,8 +15,10 @@ It works fully offline and asks for no permissions. All data stays on your phone
 ## Features
 
 - **Syllabus checklist**
-  - 7 subjects, 26 topics and 176 subtopics.
+  - RA: 7 subjects, 26 topics and 176 subtopics.
+  - EE: 11 subjects, 30 topics and 197 subtopics.
   - Each subtopic shows the date you covered it.
+  - Progress for each paper is kept separately. General Aptitude is the same in both papers, so its progress is shared.
 - **Dashboard**
   - Overall % covered, topics done and days to the exam.
   - Marks-weighted coverage, once you enter each subject's marks.
@@ -87,7 +93,7 @@ Prefer no cable? Use **Wireless debugging** in Developer options. In Android Stu
 2. Wait for the Gradle sync to finish. The first sync downloads dependencies and can take a few minutes.
 3. Pick your phone in the device menu in the toolbar, then click **Run ▶**.
 
-The app is installed as **GATE RA Prep** and opens on your phone.
+The app is installed as **GATE Prep** and opens on your phone.
 
 #### Option B: Command line
 
@@ -148,7 +154,7 @@ Installing over the existing app **keeps** your ticks, notes and files.
 
 ```
 app/src/main/
-├── assets/syllabus_ra.json   # the syllabus: subjects › topics › subtopics with stable ids
+├── assets/syllabus_*.json    # one syllabus per paper (RA, EE): subjects › topics › subtopics
 └── java/com/example/gate_prep_ra/
     ├── data/                 # syllabus loading, progress model, repository (files, backup)
     ├── domain/Stats.kt       # pure progress, pace, streak and revision calculations
@@ -163,8 +169,12 @@ Run the unit tests:
 
 ### Editing the syllabus
 
-The syllabus lives in `app/src/main/assets/syllabus_ra.json`.
+Each paper's syllabus is a JSON file in `app/src/main/assets/`: `syllabus_ra.json` and `syllabus_ee.json`.
 Progress is saved against each subtopic's `id`:
 
 - You can rename subtopics or add new ones freely.
 - Changing or removing an `id` drops the progress saved for it.
+- Ids must not repeat across papers, except General Aptitude, which uses the same ids in every paper so its progress is shared.
+
+To add another paper, add its JSON file (with a unique `"code"`) and list it in `Syllabus.ASSETS`.
+The unit tests check that every syllabus file loads and that ids don't clash.

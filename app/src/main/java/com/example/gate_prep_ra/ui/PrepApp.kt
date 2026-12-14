@@ -19,6 +19,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gate_prep_ra.data.AttachmentKind
 import com.example.gate_prep_ra.ui.screens.DashboardScreen
 import com.example.gate_prep_ra.ui.screens.ImageViewerScreen
+import com.example.gate_prep_ra.ui.screens.PaperChooserScreen
 import com.example.gate_prep_ra.ui.screens.SettingsScreen
 import com.example.gate_prep_ra.ui.screens.SubjectScreen
 import com.example.gate_prep_ra.ui.screens.TopicScreen
@@ -71,6 +72,13 @@ fun PrepApp(vm: AppViewModel = viewModel(factory = AppViewModel.Factory)) {
     val backStack = rememberSaveable(saver = BackStackSaver) { mutableStateListOf<Route>(Route.Dashboard) }
     val stateHolder = rememberSaveableStateHolder()
 
+    // First launch: ask which paper before showing anything else.
+    if (state.settings.paper == null) {
+        PaperChooserScreen(papers = vm.papers, onChoose = vm::setPaper)
+        return
+    }
+    val syllabus = vm.syllabusFor(state)
+
     fun open(route: Route) {
         backStack.add(route)
     }
@@ -89,8 +97,8 @@ fun PrepApp(vm: AppViewModel = viewModel(factory = AppViewModel.Factory)) {
         when (route) {
             Route.Dashboard -> DashboardScreen(
                 overview = overview,
-                title = vm.syllabus.exam,
-                subtitle = vm.syllabus.paper,
+                title = syllabus.exam,
+                subtitle = syllabus.paper,
                 onOpenSubject = { open(Route.Subject(it)) },
                 onOpenTopic = { open(Route.Topic(it)) },
                 onOpenSettings = { open(Route.Settings) },
@@ -98,7 +106,8 @@ fun PrepApp(vm: AppViewModel = viewModel(factory = AppViewModel.Factory)) {
 
             Route.Settings -> SettingsScreen(
                 settings = state.settings,
-                subjects = vm.syllabus.subjects,
+                subjects = syllabus.subjects,
+                papers = vm.papers,
                 vm = vm,
                 onBack = ::back,
             )

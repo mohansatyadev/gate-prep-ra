@@ -1,0 +1,502 @@
+{
+  "code": "EE",
+  "paper": "EE · Electrical Engineering",
+  "exam": "GATE 2027",
+  "subjects": [
+    {
+      "id": "EE1",
+      "code": "S1",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Engineering Mathematics",
+      "topics": [
+        {
+          "id": "ee-la",
+          "name": "Linear Algebra",
+          "syllabus": "Matrix Algebra, Systems of linear equations, Eigen values, Eigen vectors.",
+          "subtopics": [
+            ["ee-la01", "Matrix algebra"],
+            ["ee-la02", "Systems of linear equations"],
+            ["ee-la03", "Eigenvalues"],
+            ["ee-la04", "Eigenvectors"]
+          ]
+        },
+        {
+          "id": "ee-calc",
+          "name": "Calculus",
+          "syllabus": "Mean value theorems, Theorems of integral calculus, Evaluation of definite and improper integrals, Partial Derivatives, Maxima and minima, Multiple integrals, Fourier series, Vector identities, Directional derivatives, Line integral, Surface integral, Volume integral, Stokes’s theorem, Gauss’s theorem, Divergence theorem, Green’s theorem.",
+          "subtopics": [
+            ["ee-calc01", "Mean value theorems"],
+            ["ee-calc02", "Theorems of integral calculus"],
+            ["ee-calc03", "Definite and improper integrals"],
+            ["ee-calc04", "Partial derivatives"],
+            ["ee-calc05", "Maxima and minima"],
+            ["ee-calc06", "Multiple integrals"],
+            ["ee-calc07", "Fourier series"],
+            ["ee-calc08", "Vector identities"],
+            ["ee-calc09", "Directional derivatives"],
+            ["ee-calc10", "Line integral"],
+            ["ee-calc11", "Surface integral"],
+            ["ee-calc12", "Volume integral"],
+            ["ee-calc13", "Stokes’s theorem"],
+            ["ee-calc14", "Gauss’s theorem and divergence theorem"],
+            ["ee-calc15", "Green’s theorem"]
+          ]
+        },
+        {
+          "id": "ee-de",
+          "name": "Differential Equations",
+          "syllabus": "First order equations (linear and nonlinear), Higher order linear differential equations with constant coefficients, Method of variation of parameters, Cauchy’s equation, Euler’s equation, Initial and boundary value problems, Partial Differential Equations, Method of separation of variables.",
+          "subtopics": [
+            ["ee-de01", "First-order equations (linear and nonlinear)"],
+            ["ee-de02", "Higher-order linear ODEs with constant coefficients"],
+            ["ee-de03", "Method of variation of parameters"],
+            ["ee-de04", "Cauchy’s and Euler’s equations"],
+            ["ee-de05", "Initial and boundary value problems"],
+            ["ee-de06", "Partial differential equations"],
+            ["ee-de07", "Method of separation of variables"]
+          ]
+        },
+        {
+          "id": "ee-cv",
+          "name": "Complex Variables",
+          "syllabus": "Analytic functions, Cauchy’s integral theorem, Cauchy’s integral formula, Taylor series, Laurent series, Residue theorem, Solution integrals.",
+          "subtopics": [
+            ["ee-cv01", "Analytic functions"],
+            ["ee-cv02", "Cauchy’s integral theorem"],
+            ["ee-cv03", "Cauchy’s integral formula"],
+            ["ee-cv04", "Taylor series"],
+            ["ee-cv05", "Laurent series"],
+            ["ee-cv06", "Residue theorem"],
+            ["ee-cv07", "Solution integrals"]
+          ]
+        },
+        {
+          "id": "ee-ps",
+          "name": "Probability and Statistics",
+          "syllabus": "Sampling theorems, Conditional probability, Mean, Median, Mode, Standard Deviation, Random variables, Discrete and Continuous distributions, Poisson distribution, Normal distribution, Binomial distribution, Correlation analysis, Regression analysis.",
+          "subtopics": [
+            ["ee-ps01", "Sampling theorems"],
+            ["ee-ps02", "Conditional probability"],
+            ["ee-ps03", "Mean, median and mode"],
+            ["ee-ps04", "Standard deviation"],
+            ["ee-ps05", "Random variables"],
+            ["ee-ps06", "Discrete and continuous distributions"],
+            ["ee-ps07", "Poisson distribution"],
+            ["ee-ps08", "Normal distribution"],
+            ["ee-ps09", "Binomial distribution"],
+            ["ee-ps10", "Correlation analysis"],
+            ["ee-ps11", "Regression analysis"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE2",
+      "code": "S2",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Electric Circuits",
+      "topics": [
+        {
+          "id": "ee-net",
+          "name": "Network Elements, Methods and Theorems",
+          "syllabus": "Network Elements: Ideal voltage and current sources, dependent sources, R, L, C, M elements; Network solution methods: KCL, KVL, Node and Mesh analysis; Network Theorems: Thevenin’s, Norton’s, Superposition and Maximum Power Transfer theorem.",
+          "subtopics": [
+            ["ee-net01", "Ideal voltage and current sources"],
+            ["ee-net02", "Dependent sources"],
+            ["ee-net03", "R, L, C, M elements"],
+            ["ee-net04", "KCL and KVL"],
+            ["ee-net05", "Node and mesh analysis"],
+            ["ee-net06", "Thevenin’s and Norton’s theorems"],
+            ["ee-net07", "Superposition theorem"],
+            ["ee-net08", "Maximum power transfer theorem"]
+          ]
+        },
+        {
+          "id": "ee-ac",
+          "name": "Transients and AC Circuits",
+          "syllabus": "Transient response of DC and AC networks, sinusoidal steady-state analysis, resonance, two port networks, balanced three phase circuits, star-delta transformation, complex power and power factor in AC circuits.",
+          "subtopics": [
+            ["ee-ac01", "Transient response of DC and AC networks"],
+            ["ee-ac02", "Sinusoidal steady-state analysis"],
+            ["ee-ac03", "Resonance"],
+            ["ee-ac04", "Two-port networks"],
+            ["ee-ac05", "Balanced three-phase circuits"],
+            ["ee-ac06", "Star-delta transformation"],
+            ["ee-ac07", "Complex power and power factor"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE3",
+      "code": "S3",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Electromagnetic Fields",
+      "topics": [
+        {
+          "id": "ee-es",
+          "name": "Electrostatics",
+          "syllabus": "Coulomb's Law, Electric Field Intensity, Electric Flux Density, Gauss's Law, Divergence, Electric field and potential due to point, line, plane and spherical charge distributions, Effect of dielectric medium, Capacitance of simple configurations.",
+          "subtopics": [
+            ["ee-es01", "Coulomb’s law"],
+            ["ee-es02", "Electric field intensity"],
+            ["ee-es03", "Electric flux density"],
+            ["ee-es04", "Gauss’s law"],
+            ["ee-es05", "Divergence"],
+            ["ee-es06", "Field and potential of point, line, plane and spherical charges"],
+            ["ee-es07", "Effect of dielectric medium"],
+            ["ee-es08", "Capacitance of simple configurations"]
+          ]
+        },
+        {
+          "id": "ee-mag",
+          "name": "Magnetic Fields and Inductance",
+          "syllabus": "Biot‐Savart’s law, Ampere’s law, Curl, Faraday’s law, Lorentz force, Inductance, Magnetomotive force, Reluctance, Magnetic circuits, Self and Mutual inductance of simple configurations.",
+          "subtopics": [
+            ["ee-mag01", "Biot-Savart’s law"],
+            ["ee-mag02", "Ampere’s law"],
+            ["ee-mag03", "Curl"],
+            ["ee-mag04", "Faraday’s law"],
+            ["ee-mag05", "Lorentz force"],
+            ["ee-mag06", "Inductance"],
+            ["ee-mag07", "Magnetomotive force and reluctance"],
+            ["ee-mag08", "Magnetic circuits"],
+            ["ee-mag09", "Self and mutual inductance of simple configurations"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE4",
+      "code": "S4",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Signals and Systems",
+      "topics": [
+        {
+          "id": "ee-sig",
+          "name": "Signals and LTI Systems",
+          "syllabus": "Representation of continuous and discrete time signals, shifting and scaling properties, linear time invariant and causal systems. R.M.S. value, average value calculation for any general periodic waveform.",
+          "subtopics": [
+            ["ee-sig01", "Continuous and discrete-time signals"],
+            ["ee-sig02", "Shifting and scaling properties"],
+            ["ee-sig03", "Linear time-invariant and causal systems"],
+            ["ee-sig04", "RMS and average value of periodic waveforms"]
+          ]
+        },
+        {
+          "id": "ee-xf",
+          "name": "Fourier, Laplace and Z Transforms",
+          "syllabus": "Fourier series representation of continuous and discrete time periodic signals, sampling theorem, Applications of Fourier Transform for continuous and discrete time signals, Laplace Transform and Z transform.",
+          "subtopics": [
+            ["ee-xf01", "Fourier series of continuous and discrete-time periodic signals"],
+            ["ee-xf02", "Sampling theorem"],
+            ["ee-xf03", "Fourier transform of continuous and discrete-time signals"],
+            ["ee-xf04", "Laplace transform"],
+            ["ee-xf05", "Z transform"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE5",
+      "code": "S5",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Electrical Machines",
+      "topics": [
+        {
+          "id": "ee-tx",
+          "name": "Transformers",
+          "syllabus": "Single phase transformer: equivalent circuit, phasor diagram, open circuit and short circuit tests, regulation and efficiency; Three-phase transformers: connections, vector groups, parallel operation; Auto-transformer.",
+          "subtopics": [
+            ["ee-tx01", "Single-phase: equivalent circuit and phasor diagram"],
+            ["ee-tx02", "Open-circuit and short-circuit tests"],
+            ["ee-tx03", "Regulation and efficiency"],
+            ["ee-tx04", "Three-phase connections and vector groups"],
+            ["ee-tx05", "Parallel operation"],
+            ["ee-tx06", "Auto-transformer"]
+          ]
+        },
+        {
+          "id": "ee-dc",
+          "name": "DC Machines",
+          "syllabus": "Electromechanical energy conversion principles; DC machines: separately excited, series and shunt, motoring and generating mode of operation and their characteristics, speed control of dc motors.",
+          "subtopics": [
+            ["ee-dc01", "Electromechanical energy conversion principles"],
+            ["ee-dc02", "Separately excited, series and shunt machines"],
+            ["ee-dc03", "Motoring and generating operation and characteristics"],
+            ["ee-dc04", "Speed control of DC motors"]
+          ]
+        },
+        {
+          "id": "ee-im",
+          "name": "Induction Machines",
+          "syllabus": "Three-phase induction machines: principle of operation, types, performance, torque-speed characteristics, no-load and blocked-rotor tests, equivalent circuit, starting and speed control; Operating principle of single-phase induction motors.",
+          "subtopics": [
+            ["ee-im01", "Principle of operation and types"],
+            ["ee-im02", "Performance and torque-speed characteristics"],
+            ["ee-im03", "No-load and blocked-rotor tests"],
+            ["ee-im04", "Equivalent circuit"],
+            ["ee-im05", "Starting and speed control"],
+            ["ee-im06", "Single-phase induction motor principle"]
+          ]
+        },
+        {
+          "id": "ee-sm",
+          "name": "Synchronous Machines and Losses",
+          "syllabus": "Synchronous machines: cylindrical and salient pole machines, performance and characteristics, regulation and parallel operation of generators, starting of synchronous motors; Types of losses and efficiency calculations of electric machines.",
+          "subtopics": [
+            ["ee-sm01", "Cylindrical and salient pole machines"],
+            ["ee-sm02", "Performance and characteristics"],
+            ["ee-sm03", "Regulation and parallel operation of generators"],
+            ["ee-sm04", "Starting of synchronous motors"],
+            ["ee-sm05", "Losses and efficiency of electric machines"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE6",
+      "code": "S6",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Power Systems",
+      "topics": [
+        {
+          "id": "ee-gen",
+          "name": "Generation, Transmission and Distribution",
+          "syllabus": "Basic concepts of electrical power generation, AC and DC transmission concepts, Models and performance of transmission lines and cables, Series and shunt compensation, Electric field distribution and insulators, Distribution systems, Per‐unit quantities.",
+          "subtopics": [
+            ["ee-gen01", "Basics of power generation"],
+            ["ee-gen02", "AC and DC transmission concepts"],
+            ["ee-gen03", "Transmission line and cable models and performance"],
+            ["ee-gen04", "Series and shunt compensation"],
+            ["ee-gen05", "Electric field distribution and insulators"],
+            ["ee-gen06", "Distribution systems"],
+            ["ee-gen07", "Per-unit quantities"]
+          ]
+        },
+        {
+          "id": "ee-lf",
+          "name": "Load Flow, Dispatch and Control",
+          "syllabus": "Economic Load Dispatch (with and without considering transmission losses), Bus admittance matrix, Gauss- Seidel and Newton-Raphson load flow methods, Voltage and Frequency control, Power factor correction.",
+          "subtopics": [
+            ["ee-lf01", "Economic load dispatch (with and without losses)"],
+            ["ee-lf02", "Bus admittance matrix"],
+            ["ee-lf03", "Gauss-Seidel load flow"],
+            ["ee-lf04", "Newton-Raphson load flow"],
+            ["ee-lf05", "Voltage and frequency control"],
+            ["ee-lf06", "Power factor correction"]
+          ]
+        },
+        {
+          "id": "ee-flt",
+          "name": "Faults, Protection and Stability",
+          "syllabus": "Symmetrical components, Symmetrical and unsymmetrical fault analysis, Principles of over‐current, differential, directional and distance protection; Circuit breakers, System stability concepts, Equal area criterion.",
+          "subtopics": [
+            ["ee-flt01", "Symmetrical components"],
+            ["ee-flt02", "Symmetrical fault analysis"],
+            ["ee-flt03", "Unsymmetrical fault analysis"],
+            ["ee-flt04", "Over-current, differential, directional and distance protection"],
+            ["ee-flt05", "Circuit breakers"],
+            ["ee-flt06", "System stability concepts"],
+            ["ee-flt07", "Equal area criterion"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE7",
+      "code": "S7",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Control Systems",
+      "topics": [
+        {
+          "id": "ee-cmod",
+          "name": "Modelling and Representation",
+          "syllabus": "Mathematical modelling and representation of systems, Feedback principle, transfer function, Block diagrams and Signal flow graphs.",
+          "subtopics": [
+            ["ee-cmod01", "Mathematical modelling of systems"],
+            ["ee-cmod02", "Feedback principle"],
+            ["ee-cmod03", "Transfer function"],
+            ["ee-cmod04", "Block diagrams"],
+            ["ee-cmod05", "Signal flow graphs"]
+          ]
+        },
+        {
+          "id": "ee-cana",
+          "name": "Time and Frequency Analysis",
+          "syllabus": "Transient and Steady‐state analysis of linear time invariant systems, Stability analysis using Routh-Hurwitz and Nyquist criteria, Bode plots, Root loci.",
+          "subtopics": [
+            ["ee-cana01", "Transient and steady-state analysis of LTI systems"],
+            ["ee-cana02", "Routh-Hurwitz criterion"],
+            ["ee-cana03", "Nyquist criterion"],
+            ["ee-cana04", "Bode plots"],
+            ["ee-cana05", "Root loci"]
+          ]
+        },
+        {
+          "id": "ee-ccmp",
+          "name": "Compensators, Controllers and State Space",
+          "syllabus": "Lag, Lead and Lead‐Lag compensators; P, PI and PID controllers; State space model, Solution of state equations of LTI systems.",
+          "subtopics": [
+            ["ee-ccmp01", "Lag, lead and lead-lag compensators"],
+            ["ee-ccmp02", "P, PI and PID controllers"],
+            ["ee-ccmp03", "State space model"],
+            ["ee-ccmp04", "Solution of state equations of LTI systems"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE8",
+      "code": "S8",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Electrical and Electronic Measurements",
+      "topics": [
+        {
+          "id": "ee-meas",
+          "name": "Measurements and Instruments",
+          "syllabus": "Bridges and Potentiometers, Measurement of voltage, current, power, energy and power factor; Instrument transformers, Digital voltmeters and multi-meters, Phase, Time and Frequency measurement; Oscilloscopes, Error analysis.",
+          "subtopics": [
+            ["ee-meas01", "Bridges and potentiometers"],
+            ["ee-meas02", "Measurement of voltage and current"],
+            ["ee-meas03", "Measurement of power and energy"],
+            ["ee-meas04", "Measurement of power factor"],
+            ["ee-meas05", "Instrument transformers"],
+            ["ee-meas06", "Digital voltmeters and multimeters"],
+            ["ee-meas07", "Phase, time and frequency measurement"],
+            ["ee-meas08", "Oscilloscopes"],
+            ["ee-meas09", "Error analysis"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE9",
+      "code": "S9",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Analog and Digital Electronics",
+      "topics": [
+        {
+          "id": "ee-ana",
+          "name": "Analog Circuits",
+          "syllabus": "Simple diode circuits: clipping, clamping, rectifiers; Amplifiers: biasing, equivalent circuit and frequency response; oscillators and feedback amplifiers; operational amplifiers: characteristics and applications; single stage active filters, Active Filters: Sallen Key, Butterworth, VCOs and timers.",
+          "subtopics": [
+            ["ee-ana01", "Diode circuits: clipping, clamping, rectifiers"],
+            ["ee-ana02", "Amplifier biasing"],
+            ["ee-ana03", "Amplifier equivalent circuit and frequency response"],
+            ["ee-ana04", "Oscillators and feedback amplifiers"],
+            ["ee-ana05", "Op-amp characteristics and applications"],
+            ["ee-ana06", "Single-stage active filters"],
+            ["ee-ana07", "Sallen-Key and Butterworth filters"],
+            ["ee-ana08", "VCOs and timers"]
+          ]
+        },
+        {
+          "id": "ee-dig",
+          "name": "Digital and Mixed-Signal Circuits",
+          "syllabus": "Combinatorial and sequential logic circuits, multiplexers, demultiplexers, Schmitt triggers, sample and hold circuits, A/D and D/A converters.",
+          "subtopics": [
+            ["ee-dig01", "Combinational logic circuits"],
+            ["ee-dig02", "Sequential logic circuits"],
+            ["ee-dig03", "Multiplexers and demultiplexers"],
+            ["ee-dig04", "Schmitt triggers"],
+            ["ee-dig05", "Sample and hold circuits"],
+            ["ee-dig06", "A/D and D/A converters"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EE10",
+      "code": "S10",
+      "part": "Sections 1–10 · 85 marks",
+      "name": "Power Electronics",
+      "topics": [
+        {
+          "id": "ee-pdev",
+          "name": "Devices and DC-DC Converters",
+          "syllabus": "Static V-I characteristics and firing/gating circuits for Thyristor, MOSFET, IGBT; DC to DC conversion: Buck, Boost and Buck-Boost Converters.",
+          "subtopics": [
+            ["ee-pdev01", "V-I characteristics of thyristor, MOSFET, IGBT"],
+            ["ee-pdev02", "Firing and gating circuits"],
+            ["ee-pdev03", "Buck converter"],
+            ["ee-pdev04", "Boost converter"],
+            ["ee-pdev05", "Buck-boost converter"]
+          ]
+        },
+        {
+          "id": "ee-pconv",
+          "name": "Rectifiers and Inverters",
+          "syllabus": "Single and three-phase configuration of uncontrolled rectifiers; Voltage and Current commutated Thyristor based converters; Bidirectional ac to dc voltage source converters; Magnitude and Phase of line current harmonics for uncontrolled and thyristor based converters; Power factor and Distortion Factor of AC to DC converters; Single-phase and three-phase voltage and current source inverters, sinusoidal pulse width modulation.",
+          "subtopics": [
+            ["ee-pconv01", "Single and three-phase uncontrolled rectifiers"],
+            ["ee-pconv02", "Voltage and current commutated thyristor converters"],
+            ["ee-pconv03", "Bidirectional AC-DC voltage source converters"],
+            ["ee-pconv04", "Line current harmonics: magnitude and phase"],
+            ["ee-pconv05", "Power factor and distortion factor of AC-DC converters"],
+            ["ee-pconv06", "Voltage source inverters"],
+            ["ee-pconv07", "Current source inverters"],
+            ["ee-pconv08", "Sinusoidal pulse width modulation"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GA",
+      "code": "GA",
+      "part": "General Aptitude · 15 marks",
+      "name": "General Aptitude",
+      "topics": [
+        {
+          "id": "gav",
+          "name": "Verbal Aptitude",
+          "syllabus": "Basic English grammar: tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech. Basic vocabulary: words, idioms, and phrases in context. Reading and comprehension. Narrative sequencing.",
+          "subtopics": [
+            ["gav01", "Grammar: tenses, articles, adjectives"],
+            ["gav02", "Grammar: prepositions, conjunctions"],
+            ["gav03", "Verb-noun agreement and other parts of speech"],
+            ["gav04", "Vocabulary: words, idioms and phrases in context"],
+            ["gav05", "Reading and comprehension"],
+            ["gav06", "Narrative sequencing"]
+          ]
+        },
+        {
+          "id": "gaq",
+          "name": "Quantitative Aptitude",
+          "syllabus": "Data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables. Numerical computation and estimation: ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series. Mensuration and geometry. Elementary statistics and probability.",
+          "subtopics": [
+            ["gaq01", "Data graphs: bar graphs, pie charts and others"],
+            ["gaq02", "2D and 3D plots, maps and tables"],
+            ["gaq03", "Ratios and percentages"],
+            ["gaq04", "Powers, exponents and logarithms"],
+            ["gaq05", "Permutations and combinations"],
+            ["gaq06", "Series"],
+            ["gaq07", "Mensuration and geometry"],
+            ["gaq08", "Elementary statistics and probability"]
+          ]
+        },
+        {
+          "id": "gaa",
+          "name": "Analytical Aptitude",
+          "syllabus": "Logic: deduction and induction. Analogy. Numerical relations and reasoning.",
+          "subtopics": [
+            ["gaa01", "Logic: deduction and induction"],
+            ["gaa02", "Analogy"],
+            ["gaa03", "Numerical relations and reasoning"]
+          ]
+        },
+        {
+          "id": "gas",
+          "name": "Spatial Aptitude",
+          "syllabus": "Transformation of shapes: translation, rotation, scaling, mirroring, assembling, and grouping. Paper folding, cutting, and patterns in 2 and 3 dimensions.",
+          "subtopics": [
+            ["gas01", "Translation, rotation, scaling, mirroring"],
+            ["gas02", "Assembling and grouping of shapes"],
+            ["gas03", "Paper folding and cutting"],
+            ["gas04", "Patterns in 2 and 3 dimensions"]
+          ]
+        }
+      ]
+    }
+  ]
+}

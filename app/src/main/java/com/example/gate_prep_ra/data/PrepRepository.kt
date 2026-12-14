@@ -37,7 +37,11 @@ import java.util.zip.ZipOutputStream
  */
 class PrepRepository(private val context: Context, private val scope: CoroutineScope) {
 
-    val syllabus: Syllabus = Syllabus.load(context)
+    /** Every bundled paper's syllabus, in the order they are offered. */
+    val papers: List<Syllabus> = Syllabus.ASSETS.map { Syllabus.load(context, it) }
+
+    /** The syllabus for a paper code, falling back to the first paper. */
+    fun syllabus(code: String?): Syllabus = papers.firstOrNull { it.code == code } ?: papers.first()
 
     private val stateFile = AtomicFile(File(context.filesDir, STATE_FILE))
     private val attachmentsDir = File(context.filesDir, ATTACHMENTS_DIR).apply { mkdirs() }
@@ -90,6 +94,8 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
     fun setExamDate(day: Long?) = update { it.copy(settings = it.settings.copy(examDate = day)) }
 
     fun setTargetDate(day: Long?) = update { it.copy(settings = it.settings.copy(targetDate = day)) }
+
+    fun setPaper(code: String) = update { it.copy(settings = it.settings.copy(paper = code)) }
 
     fun setTickSound(on: Boolean) = update { it.copy(settings = it.settings.copy(tickSound = on)) }
 
