@@ -30,14 +30,31 @@ It works fully offline and asks for no permissions. All data stays on your phone
 ## Requirements
 
 - An Android phone running **Android 12 or newer**.
-- To build the app: a Windows, macOS or Linux computer with **[Android Studio](https://developer.android.com/studio)**. Android Studio includes the Java version the build needs.
+- To build the app yourself (optional): a Windows, macOS or Linux computer with **[Android Studio](https://developer.android.com/studio)**. Android Studio includes the Java version the build needs.
 
 ## Installing the app
 
-There is no Play Store listing, so you build the app on your computer and install it on your phone.
-Pick **one** of the three options below.
+There is no Play Store listing. The quickest way is to download the ready-built APK from
+[Releases](https://github.com/mohansatyadev/gate-prep-ra/releases); no computer is needed.
 
-### 1. Get the code
+### Quick install: download the APK
+
+1. On your phone, open the [latest release](https://github.com/mohansatyadev/gate-prep-ra/releases/latest)
+   in a browser where you're signed in to GitHub. The repository is private, so the file only appears when you're signed in.
+2. Under **Assets**, tap the `.apk` file (for example `gate-ra-prep-v1.0.apk`) to download it.
+3. Open the downloaded file and tap **Install**.
+   - If Android asks, allow your browser or Files app to **install unknown apps**.
+   - If Play Protect warns that it doesn't recognise the app, choose **Install anyway**.
+
+The release APKs are debug-signed. A newer release installs over an older one and keeps your data
+as long as both were built on the same computer. If Android reports a signature mismatch, export a backup
+(**Settings › Export backup**), uninstall, install the new version and restore.
+
+### Build it yourself
+
+Build the app on your computer and install it on your phone. Pick **one** of options A, B and C below.
+
+#### 1. Get the code
 
 This repository is private, so sign in to GitHub first.
 
@@ -54,7 +71,7 @@ Or with plain git, which asks for your GitHub sign-in:
 git clone https://github.com/mohansatyadev/gate-prep-ra.git
 ```
 
-### 2. Prepare your phone (options A and B)
+#### 2. Prepare your phone (options A and B)
 
 1. Turn on **Developer options**: open **Settings › About phone**, then tap **Build number** 7 times.
    On Samsung phones it is under **Settings › About phone › Software information**.
@@ -64,7 +81,7 @@ git clone https://github.com/mohansatyadev/gate-prep-ra.git
 Prefer no cable? Use **Wireless debugging** in Developer options. In Android Studio, open
 **Device Manager › Pair Devices Using Wi-Fi** and scan the QR code with your phone.
 
-### Option A: Android Studio (easiest)
+#### Option A: Android Studio (easiest)
 
 1. Open Android Studio and choose **File › Open**, then select the `gate-prep-ra` folder.
 2. Wait for the Gradle sync to finish. The first sync downloads dependencies and can take a few minutes.
@@ -72,7 +89,7 @@ Prefer no cable? Use **Wireless debugging** in Developer options. In Android Stu
 
 The app is installed as **GATE RA Prep** and opens on your phone.
 
-### Option B: Command line
+#### Option B: Command line
 
 Build and install straight onto the connected phone.
 
@@ -92,7 +109,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"  
 
 On Linux, `JAVA_HOME` is the `jbr` folder inside your Android Studio install.
 
-### Option C: Copy the APK file to the phone (no USB debugging)
+#### Option C: Copy the APK file to the phone (no USB debugging)
 
 1. Build the APK. Use the Windows command below, or `./gradlew assembleDebug` on macOS and Linux:
 
@@ -108,7 +125,7 @@ On Linux, `JAVA_HOME` is the `jbr` folder inside your Android Studio install.
 
 ## Updating
 
-Pull the latest code (`git pull`) and install again with any of the options above.
+Download the APK from the newest release, or pull the latest code (`git pull`) and build it again.
 Installing over the existing app **keeps** your ticks, notes and files.
 
 > **Uninstalling the app deletes all of its data.** Before uninstalling or switching phones,
