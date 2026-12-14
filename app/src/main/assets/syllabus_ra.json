@@ -1,0 +1,420 @@
+{
+  "paper": "RA · Robotics and Automation",
+  "exam": "GATE 2027",
+  "subjects": [
+    {
+      "id": "A1",
+      "code": "A.1",
+      "part": "Part A · Common",
+      "name": "Engineering Mathematics",
+      "topics": [
+        {
+          "id": "la",
+          "name": "Linear Algebra",
+          "syllabus": "Matrices- transpose, determinant, rank, eigenvalues and eigenvectors, trace, adjoint, solutions to system of linear equations.",
+          "subtopics": [
+            ["la01", "Matrices: transpose"],
+            ["la02", "Determinant"],
+            ["la03", "Rank"],
+            ["la04", "Eigenvalues and eigenvectors"],
+            ["la05", "Trace"],
+            ["la06", "Adjoint"],
+            ["la07", "Solutions to system of linear equations"]
+          ]
+        },
+        {
+          "id": "calc",
+          "name": "Calculus",
+          "syllabus": "Functions of a single variable, limit, continuity, and differentiability, mean value theorems, indeterminate forms; evaluation of definite and improper integrals; double and triple integrals; partial derivatives, total derivative, Taylor series (in one and two variables), maxima and minima; gradient, divergence and curl, vector identities.",
+          "subtopics": [
+            ["calc01", "Functions of a single variable"],
+            ["calc02", "Limit, continuity and differentiability"],
+            ["calc03", "Mean value theorems"],
+            ["calc04", "Indeterminate forms"],
+            ["calc05", "Definite and improper integrals"],
+            ["calc06", "Double and triple integrals"],
+            ["calc07", "Partial derivatives and total derivative"],
+            ["calc08", "Taylor series (one and two variables)"],
+            ["calc09", "Maxima and minima"],
+            ["calc10", "Gradient, divergence and curl"],
+            ["calc11", "Vector identities"]
+          ]
+        },
+        {
+          "id": "de",
+          "name": "Differential Equations",
+          "syllabus": "First-order equations (linear and nonlinear); higher-order linear differential equations with constant coefficients; Euler-Cauchy equation; initial and boundary value problems; Laplace transforms; solutions of heat, wave, and Laplace's equations; Fourier series.",
+          "subtopics": [
+            ["de01", "First-order equations (linear and nonlinear)"],
+            ["de02", "Higher-order linear ODEs with constant coefficients"],
+            ["de03", "Euler-Cauchy equation"],
+            ["de04", "Initial and boundary value problems"],
+            ["de05", "Laplace transforms"],
+            ["de06", "Heat, wave and Laplace's equations"],
+            ["de07", "Fourier series"]
+          ]
+        },
+        {
+          "id": "ps",
+          "name": "Probability and Statistics",
+          "syllabus": "Axioms of probability, conditional probability, mean, median, mode, standard deviation, random variables, expectation, binomial, Poisson, and normal distributions; hypothesis testing, Probability Density Function (PDF), Cumulative Distribution Function (CDF).",
+          "subtopics": [
+            ["ps01", "Axioms of probability"],
+            ["ps02", "Conditional probability"],
+            ["ps03", "Mean, median, mode, standard deviation"],
+            ["ps04", "Random variables and expectation"],
+            ["ps05", "Binomial distribution"],
+            ["ps06", "Poisson distribution"],
+            ["ps07", "Normal distribution"],
+            ["ps08", "Hypothesis testing"],
+            ["ps09", "PDF and CDF"]
+          ]
+        },
+        {
+          "id": "nm",
+          "name": "Numerical Methods",
+          "syllabus": "Solutions of linear and non-linear algebraic equations; integration by trapezoidal and Simpson's rules; finite differences, explicit single and multi-step methods for differential equations.",
+          "subtopics": [
+            ["nm01", "Solutions of linear algebraic equations"],
+            ["nm02", "Solutions of non-linear algebraic equations"],
+            ["nm03", "Trapezoidal rule"],
+            ["nm04", "Simpson's rules"],
+            ["nm05", "Finite differences"],
+            ["nm06", "Explicit single and multi-step methods for ODEs"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "code": "A.2",
+      "part": "Part A · Common",
+      "name": "Basics of Mechatronics",
+      "topics": [
+        {
+          "id": "net",
+          "name": "Network Elements",
+          "syllabus": "Ideal voltage and current sources, dependent sources, R, L, C, M elements; Network solution methods: Kirchoff's laws (KCL, KVL), Node and Mesh analysis; Network Theorems: Thevenin's, Norton's Superposition and Maximum Power Transfer theorem; Transient response of DC and AC networks, sinusoidal steady-state analysis, resonance, two-port networks, balanced three-phase circuits, complex power and power factor in AC circuits.",
+          "subtopics": [
+            ["net01", "Ideal voltage and current sources"],
+            ["net02", "Dependent sources"],
+            ["net03", "R, L, C, M elements"],
+            ["net04", "Kirchhoff's laws (KCL, KVL)"],
+            ["net05", "Node and mesh analysis"],
+            ["net06", "Thevenin's and Norton's theorems"],
+            ["net07", "Superposition theorem"],
+            ["net08", "Maximum power transfer theorem"],
+            ["net09", "Transient response of DC and AC networks"],
+            ["net10", "Sinusoidal steady-state analysis"],
+            ["net11", "Resonance"],
+            ["net12", "Two-port networks"],
+            ["net13", "Balanced three-phase circuits"],
+            ["net14", "Complex power and power factor"]
+          ]
+        },
+        {
+          "id": "dig",
+          "name": "Digital Circuits",
+          "syllabus": "Boolean algebra, combinational (multiplexers, encoders, decoders), and sequential circuits (flip-flops, counters).",
+          "subtopics": [
+            ["dig01", "Boolean algebra"],
+            ["dig02", "Multiplexers"],
+            ["dig03", "Encoders and decoders"],
+            ["dig04", "Flip-flops"],
+            ["dig05", "Counters"]
+          ]
+        },
+        {
+          "id": "sen",
+          "name": "Sensors",
+          "syllabus": "Resistive, capacitive, inductive, piezoelectric, Hall effect sensors and associated signal conditioning circuits; transducers for industrial instrumentation- displacement (linear and angular), velocity, acceleration, force, torque, pressure.",
+          "subtopics": [
+            ["sen01", "Resistive sensors"],
+            ["sen02", "Capacitive sensors"],
+            ["sen03", "Inductive sensors"],
+            ["sen04", "Piezoelectric sensors"],
+            ["sen05", "Hall effect sensors"],
+            ["sen06", "Signal conditioning circuits"],
+            ["sen07", "Displacement transducers (linear and angular)"],
+            ["sen08", "Velocity and acceleration transducers"],
+            ["sen09", "Force and torque transducers"],
+            ["sen10", "Pressure transducers"]
+          ]
+        },
+        {
+          "id": "act",
+          "name": "Actuators",
+          "syllabus": "Principles of operation, performance, torque-speed characteristics of hydraulic and pneumatic actuators, DC motors, stepper motors, and servo motors.",
+          "subtopics": [
+            ["act01", "Hydraulic actuators"],
+            ["act02", "Pneumatic actuators"],
+            ["act03", "DC motors"],
+            ["act04", "Stepper motors"],
+            ["act05", "Servo motors"]
+          ]
+        },
+        {
+          "id": "mech",
+          "name": "Engineering Mechanics",
+          "syllabus": "Free-body diagrams and equilibrium; friction and its applications- rolling friction, belt-pulley; trusses and frames; kinematics and dynamics of rigid bodies in plane motion.",
+          "subtopics": [
+            ["mech01", "Free-body diagrams and equilibrium"],
+            ["mech02", "Friction"],
+            ["mech03", "Rolling friction"],
+            ["mech04", "Belt-pulley"],
+            ["mech05", "Trusses and frames"],
+            ["mech06", "Kinematics of rigid bodies in plane motion"],
+            ["mech07", "Dynamics of rigid bodies in plane motion"]
+          ]
+        },
+        {
+          "id": "prog",
+          "name": "Programming",
+          "syllabus": "Flowcharts and pseudo code; Programming in Python: data types, operators, expressions, conditional statements (if, elif, else, case) looping statements (while, for), loop control statements (break and continue), functions, arrays, dictionary, strings, recursion.",
+          "subtopics": [
+            ["prog01", "Flowcharts and pseudo code"],
+            ["prog02", "Python: data types, operators, expressions"],
+            ["prog03", "Conditional statements (if, elif, else, case)"],
+            ["prog04", "Looping statements (while, for)"],
+            ["prog05", "Loop control (break, continue)"],
+            ["prog06", "Functions"],
+            ["prog07", "Arrays"],
+            ["prog08", "Dictionary"],
+            ["prog09", "Strings"],
+            ["prog10", "Recursion"]
+          ]
+        },
+        {
+          "id": "ds",
+          "name": "Data Structures",
+          "syllabus": "Stack, queue, linked list, binary search tree, binary heap, graph.",
+          "subtopics": [
+            ["ds01", "Stack"],
+            ["ds02", "Queue"],
+            ["ds03", "Linked list"],
+            ["ds04", "Binary search tree"],
+            ["ds05", "Binary heap"],
+            ["ds06", "Graph"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "code": "A.3",
+      "part": "Part A · Common",
+      "name": "Principles of Robotics and Automation",
+      "topics": [
+        {
+          "id": "rob",
+          "name": "Robot Classification and Kinematics",
+          "syllabus": "Robotic classification- serial and parallel manipulators, geometrical configuration, Links and joints, Coordinate systems and degrees-of-freedom; Rotation matrices in 2D and 3D; homogeneous transformations, forward kinematics.",
+          "subtopics": [
+            ["rob01", "Serial and parallel manipulators"],
+            ["rob02", "Geometrical configurations"],
+            ["rob03", "Links and joints"],
+            ["rob04", "Coordinate systems and degrees of freedom"],
+            ["rob05", "Rotation matrices in 2D and 3D"],
+            ["rob06", "Homogeneous transformations"],
+            ["rob07", "Forward kinematics"]
+          ]
+        },
+        {
+          "id": "roba",
+          "name": "Robot Applications",
+          "syllabus": "Robot applications- point-to-point and continuous path control, types of end-effectors, robot accuracy and repeatability.",
+          "subtopics": [
+            ["roba01", "Point-to-point and continuous path control"],
+            ["roba02", "Types of end-effectors"],
+            ["roba03", "Robot accuracy and repeatability"]
+          ]
+        },
+        {
+          "id": "cim",
+          "name": "Computer Integrated Manufacturing",
+          "syllabus": "Automation in Manufacturing, Programmable Logic Controllers (PLCs) in manufacturing, Automated material handling systems, Automated storage and retrieval systems, Automated identification, detection and capture systems; computer numerical control; Basics of single and multi-axis positioning systems; Basics of concurrent design and manufacturing planning for automation.",
+          "subtopics": [
+            ["cim01", "Automation in manufacturing"],
+            ["cim02", "PLCs in manufacturing"],
+            ["cim03", "Automated material handling systems"],
+            ["cim04", "Automated storage and retrieval systems"],
+            ["cim05", "Automated identification, detection and capture"],
+            ["cim06", "Computer numerical control (CNC)"],
+            ["cim07", "Single and multi-axis positioning systems"],
+            ["cim08", "Concurrent design and manufacturing planning"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "code": "B1.1",
+      "part": "Part B1 · Electrical",
+      "name": "Analog Circuits and Embedded Systems",
+      "topics": [
+        {
+          "id": "ana",
+          "name": "Analog Circuits",
+          "syllabus": "Analog filters - low-pass, high-pass, band-pass and band-reject; Amplifiers: biasing, equivalent circuit and frequency response, feedback amplifiers, operational amplifiers- characteristics and applications; oscillators; Voltage Controlled Oscillators and timers, Schmitt triggers, sample and hold circuits, Analog-to-Digital (A/D) and Digital-to-Analog (D/A) converters; Switched Mode Power Supplies (SMPS).",
+          "subtopics": [
+            ["ana01", "Analog filters (LP, HP, BP, band-reject)"],
+            ["ana02", "Amplifier biasing"],
+            ["ana03", "Equivalent circuit and frequency response"],
+            ["ana04", "Feedback amplifiers"],
+            ["ana05", "Op-amps: characteristics and applications"],
+            ["ana06", "Oscillators"],
+            ["ana07", "VCOs and timers"],
+            ["ana08", "Schmitt triggers"],
+            ["ana09", "Sample and hold circuits"],
+            ["ana10", "A/D and D/A converters"],
+            ["ana11", "Switched Mode Power Supplies (SMPS)"]
+          ]
+        },
+        {
+          "id": "emb",
+          "name": "Microprocessors and Microcontrollers",
+          "syllabus": "Microprocessor and microcontroller applications, components of microcontrollers (CPU, memory, I/O ports, timers), interrupt handling; memory and input-output interfacing; basics of data acquisition systems.",
+          "subtopics": [
+            ["emb01", "Microprocessor and microcontroller applications"],
+            ["emb02", "Microcontroller components (CPU, memory, I/O ports, timers)"],
+            ["emb03", "Interrupt handling"],
+            ["emb04", "Memory and I/O interfacing"],
+            ["emb05", "Basics of data acquisition systems"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "code": "B1.2",
+      "part": "Part B1 · Electrical",
+      "name": "Signals and Systems",
+      "topics": [
+        {
+          "id": "sig",
+          "name": "Signals and LTI Systems",
+          "syllabus": "Representation of continuous and discrete time signals, shifting and scaling properties, linear time-invariant and causal systems, Fourier series representation of continuous and discrete time periodic signals, Shannon's sampling theorem; R.M.S. value, average value calculation.",
+          "subtopics": [
+            ["sig01", "Continuous and discrete time signals"],
+            ["sig02", "Shifting and scaling properties"],
+            ["sig03", "LTI and causal systems"],
+            ["sig04", "Fourier series of CT and DT periodic signals"],
+            ["sig05", "Shannon's sampling theorem"],
+            ["sig06", "RMS and average value calculation"]
+          ]
+        },
+        {
+          "id": "xf",
+          "name": "Transforms",
+          "syllabus": "Definitions and properties of Fourier Transform, Laplace Transform and Z transform.",
+          "subtopics": [
+            ["xf01", "Fourier Transform"],
+            ["xf02", "Laplace Transform"],
+            ["xf03", "Z transform"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "code": "B1.3",
+      "part": "Part B1 · Electrical",
+      "name": "Control Systems",
+      "topics": [
+        {
+          "id": "cmod",
+          "name": "Modeling and Representation",
+          "syllabus": "Mathematical modeling and representation of systems, feedback principle, transfer function, Block diagrams and Signal flow graphs.",
+          "subtopics": [
+            ["cmod01", "Mathematical modeling of systems"],
+            ["cmod02", "Feedback principle"],
+            ["cmod03", "Transfer function"],
+            ["cmod04", "Block diagrams"],
+            ["cmod05", "Signal flow graphs"]
+          ]
+        },
+        {
+          "id": "cana",
+          "name": "Response and Stability Analysis",
+          "syllabus": "Transient and Steady-state analysis of linear time-invariant systems, Stability analysis using Routh-Hurwitz and Nyquist criteria, Bode plots, Root Loci.",
+          "subtopics": [
+            ["cana01", "Transient analysis of LTI systems"],
+            ["cana02", "Steady-state analysis of LTI systems"],
+            ["cana03", "Routh-Hurwitz criterion"],
+            ["cana04", "Nyquist criterion"],
+            ["cana05", "Bode plots"],
+            ["cana06", "Root loci"]
+          ]
+        },
+        {
+          "id": "ccmp",
+          "name": "Compensators and Controllers",
+          "syllabus": "Lag, Lead and Lead-Lag compensators; P, PI and PID controllers.",
+          "subtopics": [
+            ["ccmp01", "Lag compensator"],
+            ["ccmp02", "Lead compensator"],
+            ["ccmp03", "Lead-lag compensator"],
+            ["ccmp04", "P, PI and PID controllers"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GA",
+      "code": "GA",
+      "part": "General Aptitude · 15 marks",
+      "name": "General Aptitude",
+      "topics": [
+        {
+          "id": "gav",
+          "name": "Verbal Aptitude",
+          "syllabus": "Basic English grammar: tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech. Basic vocabulary: words, idioms, and phrases in context. Reading and comprehension. Narrative sequencing.",
+          "subtopics": [
+            ["gav01", "Grammar: tenses, articles, adjectives"],
+            ["gav02", "Grammar: prepositions, conjunctions"],
+            ["gav03", "Verb-noun agreement and other parts of speech"],
+            ["gav04", "Vocabulary: words, idioms and phrases in context"],
+            ["gav05", "Reading and comprehension"],
+            ["gav06", "Narrative sequencing"]
+          ]
+        },
+        {
+          "id": "gaq",
+          "name": "Quantitative Aptitude",
+          "syllabus": "Data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2- and 3-dimensional plots, maps, and tables. Numerical computation and estimation: ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series. Mensuration and geometry. Elementary statistics and probability.",
+          "subtopics": [
+            ["gaq01", "Data graphs: bar graphs, pie charts and others"],
+            ["gaq02", "2D and 3D plots, maps and tables"],
+            ["gaq03", "Ratios and percentages"],
+            ["gaq04", "Powers, exponents and logarithms"],
+            ["gaq05", "Permutations and combinations"],
+            ["gaq06", "Series"],
+            ["gaq07", "Mensuration and geometry"],
+            ["gaq08", "Elementary statistics and probability"]
+          ]
+        },
+        {
+          "id": "gaa",
+          "name": "Analytical Aptitude",
+          "syllabus": "Logic: deduction and induction. Analogy. Numerical relations and reasoning.",
+          "subtopics": [
+            ["gaa01", "Logic: deduction and induction"],
+            ["gaa02", "Analogy"],
+            ["gaa03", "Numerical relations and reasoning"]
+          ]
+        },
+        {
+          "id": "gas",
+          "name": "Spatial Aptitude",
+          "syllabus": "Transformation of shapes: translation, rotation, scaling, mirroring, assembling, and grouping. Paper folding, cutting, and patterns in 2 and 3 dimensions.",
+          "subtopics": [
+            ["gas01", "Translation, rotation, scaling, mirroring"],
+            ["gas02", "Assembling and grouping of shapes"],
+            ["gas03", "Paper folding and cutting"],
+            ["gas04", "Patterns in 2 and 3 dimensions"]
+          ]
+        }
+      ]
+    }
+  ]
+}

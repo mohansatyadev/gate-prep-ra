@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Saved notes, photos and PDFs, shared with PDF viewers. -->
+    <files-path name="attachments" path="attachments/" />
+    <!-- Where the camera app writes a new photo before it is added. -->
+    <files-path name="camera" path="camera/" />
+</paths>
