@@ -43,6 +43,11 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
     private val attachmentsDir = File(context.filesDir, ATTACHMENTS_DIR).apply { mkdirs() }
     private val cameraDir = File(context.filesDir, CAMERA_DIR).apply { mkdirs() }
 
+    private val oldAttachmentsDir = File(context.filesDir, "$ATTACHMENTS_DIR-old")
+
+    /** True when progress.json existed but could not be read this launch. */
+    private var loadFailed = false
+
     private val _state = MutableStateFlow(readState())
     val state: StateFlow<ProgressState> = _state.asStateFlow()
 
@@ -219,16 +224,36 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
                 stateText ?: throw IOException("This file is not a GATE prep backup")
             )
             synchronized(this@PrepRepository) { saveJob?.cancel() }
-            attachmentsDir.deleteRecursively()
-            if (!stagedFiles.renameTo(attachmentsDir)) {
-                stagedFiles.copyRecursively(attachmentsDir, overwrite = true)
-            }
-            attachmentsDir.mkdirs()
+            swapInAttachments(stagedFiles)
             _state.value = restored
             writeNow()
+            oldAttachmentsDir.deleteRecursively()
         } finally {
             staging.deleteRecursively()
         }
+    }
+
+    /**
+     * Replaces the attachments folder with [staged], keeping the previous folder at
+     * [oldAttachmentsDir] until the caller has saved the restored progress. If anything fails
+     * the previous folder is put back, so a failed restore never loses the files the app had.
+     */
+    private fun swapInAttachments(staged: File) {
+        val old = oldAttachmentsDir.apply { deleteRecursively() }
+        if (attachmentsDir.exists() && !attachmentsDir.renameTo(old)) {
+            throw IOException("Could not move the current files aside")
+        }
+        try {
+            if (!staged.renameTo(attachmentsDir)) {
+                attachmentsDir.deleteRecursively()
+                staged.copyRecursively(attachmentsDir, overwrite = true)
+            }
+        } catch (e: Exception) {
+            attachmentsDir.deleteRecursively()
+            old.renameTo(attachmentsDir)
+            throw e
+        }
+        attachmentsDir.mkdirs()
     }
 
     // ---- Persistence ----------------------------------------------------------------------
@@ -286,9 +311,10 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
         } catch (e: Exception) {
             // Keep the unreadable file instead of overwriting it on the next save.
             Log.e(TAG, "Progress file unreadable, starting fresh", e)
+            loadFailed = true
             runCatching {
                 stateFile.baseFile.copyTo(
-                    File(context.filesDir, "progress-unreadable-${System.currentTimeMillis()}.json")
+                    File(context.filesDir, "$UNREADABLE_PREFIX${System.currentTimeMillis()}.json")
                 )
             }
             ProgressState()
@@ -299,8 +325,18 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
         val now = System.currentTimeMillis()
         // Camera captures that were never confirmed.
         cameraDir.listFiles()?.filter { now - it.lastModified() > DAY_MS }?.forEach { it.delete() }
-        // Files no attachment points to (e.g. the app stopped mid-import).
+        // If progress was ever unreadable, its files can't be told apart from orphans: keep all.
+        val unreadableKept = context.filesDir.listFiles()
+            ?.any { it.name.startsWith(UNREADABLE_PREFIX) } == true
+        if (loadFailed || unreadableKept) return
         val referenced = _state.value.attachments.mapTo(HashSet()) { it.fileName }
+        // A restore that was interrupted: bring back any file the saved progress still uses.
+        oldAttachmentsDir.listFiles()?.forEach { f ->
+            val target = File(attachmentsDir, f.name)
+            if (f.name in referenced && !target.exists() && !f.renameTo(target)) f.copyTo(target)
+        }
+        oldAttachmentsDir.deleteRecursively()
+        // Files no attachment points to (e.g. the app stopped mid-import).
         attachmentsDir.listFiles()
             ?.filter { it.name !in referenced && now - it.lastModified() > HOUR_MS }
             ?.forEach { it.delete() }
@@ -309,6 +345,7 @@ class PrepRepository(private val context: Context, private val scope: CoroutineS
     private companion object {
         const val TAG = "PrepRepository"
         const val STATE_FILE = "progress.json"
+        const val UNREADABLE_PREFIX = "progress-unreadable-"
         const val ATTACHMENTS_DIR = "attachments"
         const val CAMERA_DIR = "camera"
         const val SAVE_DELAY_MS = 400L

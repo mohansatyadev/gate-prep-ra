@@ -9,9 +9,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,16 +24,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -39,26 +40,21 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,7 +64,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -79,15 +74,22 @@ import com.example.gate_prep_ra.data.AttachmentKind
 import com.example.gate_prep_ra.data.ProgressState
 import com.example.gate_prep_ra.domain.TopicProgress
 import com.example.gate_prep_ra.ui.AppViewModel
-import com.example.gate_prep_ra.ui.components.SectionTitle
+import com.example.gate_prep_ra.ui.components.AppCard
+import com.example.gate_prep_ra.ui.components.AppProgressBar
+import com.example.gate_prep_ra.ui.components.AppTopBar
+import com.example.gate_prep_ra.ui.components.RowDivider
+import com.example.gate_prep_ra.ui.components.SectionLabel
+import com.example.gate_prep_ra.ui.components.Tag
+import com.example.gate_prep_ra.ui.components.Tone
 import com.example.gate_prep_ra.ui.components.formatShortDay
+import com.example.gate_prep_ra.ui.components.listPadding
 import com.example.gate_prep_ra.ui.components.relativeDay
+import com.example.gate_prep_ra.ui.components.ImageLoad
 import com.example.gate_prep_ra.ui.components.rememberImage
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopicScreen(
     tp: TopicProgress,
@@ -120,32 +122,22 @@ fun TopicScreen(
     var showSyllabus by rememberSaveable { mutableStateOf(false) }
     var note by rememberSaveable(topicId) { mutableStateOf(topicState.note) }
     var toDelete by remember { mutableStateOf<Attachment?>(null) }
+    val listState = rememberLazyListState()
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(tp.topic.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(
-                            tp.subject.name,
-                            style = MaterialTheme.typography.labelMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
+            AppTopBar(
+                title = tp.topic.name,
+                subtitle = tp.subject.name,
+                onBack = onBack,
+                scrolled = listState.canScrollBackward,
             )
         },
     ) { inner ->
         LazyColumn(
-            contentPadding = com.example.gate_prep_ra.ui.components.listPadding(inner),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            state = listState,
+            contentPadding = listPadding(inner),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "status") {
                 StatusCard(
@@ -158,91 +150,101 @@ fun TopicScreen(
             }
 
             item(key = "syllabus") {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .animateContentSize()
-                        .padding(top = 8.dp),
-                ) {
+                AppCard(Modifier.animateContentSize()) {
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
                             .clickable { showSyllabus = !showSyllabus }
-                            .padding(vertical = 8.dp),
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Official syllabus text", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                        Text("Official syllabus text", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                         Icon(
                             if (showSyllabus) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
                             contentDescription = if (showSyllabus) "Hide" else "Show",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     if (showSyllabus) {
                         Text(
                             tp.topic.syllabus,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 8.dp),
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                         )
                     }
                 }
             }
 
             item(key = "subtopics-title") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionTitle("Subtopics", Modifier.weight(1f))
+                Row(verticalAlignment = Alignment.Bottom) {
+                    SectionLabel("Subtopics · ${tp.done} of ${tp.total}", Modifier.weight(1f))
                     if (!tp.complete) {
                         TextButton(onClick = { vm.setTopicCovered(tp.topic, true) }) { Text("Tick all") }
                     }
                 }
             }
-            items(tp.topic.subtopics, key = { it.id }) { sub ->
-                val coveredOn = state.covered[sub.id]
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { vm.setSubtopicCovered(sub.id, coveredOn == null) }
-                        .padding(vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = coveredOn != null, onCheckedChange = { vm.setSubtopicCovered(sub.id, it) })
-                    Column(Modifier.weight(1f)) {
-                        Text(sub.name, style = MaterialTheme.typography.bodyLarge)
-                        if (coveredOn != null) {
-                            Text(
-                                "Covered ${formatShortDay(coveredOn)}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+            item(key = "subtopics") {
+                AppCard {
+                    tp.topic.subtopics.forEachIndexed { i, sub ->
+                        if (i > 0) RowDivider(inset = 60.dp)
+                        val coveredOn = state.covered[sub.id]
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable { vm.setSubtopicCovered(sub.id, coveredOn == null) }
+                                .padding(start = 6.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = coveredOn != null, onCheckedChange = { vm.setSubtopicCovered(sub.id, it) })
+                            Spacer(Modifier.width(6.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    sub.name,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = if (coveredOn != null) MaterialTheme.colorScheme.onSurfaceVariant
+                                    else MaterialTheme.colorScheme.onSurface,
+                                )
+                                if (coveredOn != null) {
+                                    Text(
+                                        "Covered ${formatShortDay(coveredOn)}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
             }
 
+            item(key = "notes-title") { SectionLabel("Notes") }
             item(key = "notes") {
-                Column {
-                    SectionTitle("Notes")
-                    OutlinedTextField(
-                        value = note,
-                        onValueChange = {
-                            note = it
-                            vm.setNote(topicId, it)
-                        },
-                        placeholder = { Text("Formulas, tricks, mistakes to avoid…") },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 120.dp),
-                    )
-                }
+                OutlinedTextField(
+                    value = note,
+                    onValueChange = {
+                        note = it
+                        vm.setNote(topicId, it)
+                    },
+                    placeholder = { Text("Formulas, tricks, mistakes to avoid…") },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                        focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 120.dp),
+                )
             }
 
-            item(key = "files-title") {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SectionTitle("Photos and PDFs")
+            item(key = "files-title") { SectionLabel("Photos and PDFs") }
+            item(key = "files-actions") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = {
+                        AddButton("Camera", Modifier.weight(1f)) {
                             val file = vm.newCameraFile()
                             pendingPhoto = file.path
                             try {
@@ -251,17 +253,17 @@ fun TopicScreen(
                                 pendingPhoto = null
                                 Toast.makeText(context, "No camera app found", Toast.LENGTH_SHORT).show()
                             }
-                        }) { Text("Camera") }
-                        OutlinedButton(onClick = {
+                        }
+                        AddButton("Gallery", Modifier.weight(1f)) {
                             pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        }) { Text("Gallery") }
-                        OutlinedButton(onClick = {
+                        }
+                        AddButton("PDF", Modifier.weight(1f)) {
                             try {
                                 pickPdfs.launch(arrayOf("application/pdf"))
                             } catch (e: ActivityNotFoundException) {
                                 Toast.makeText(context, "No file picker found", Toast.LENGTH_SHORT).show()
                             }
-                        }) { Text("PDF") }
+                        }
                     }
                     if (attachments.isEmpty()) {
                         Text(
@@ -274,10 +276,7 @@ fun TopicScreen(
             }
 
             items(images.chunked(GRID_COLUMNS), key = { row -> "img-" + row.first().id }) { row ->
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(vertical = 4.dp),
-                ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { att ->
                         Thumbnail(
                             file = vm.fileOf(att),
@@ -290,12 +289,19 @@ fun TopicScreen(
                 }
             }
 
-            items(pdfs, key = { "pdf-" + it.id }) { att ->
-                PdfRow(
-                    attachment = att,
-                    onOpen = { openPdf(context, vm.uriOf(att)) },
-                    onDelete = { toDelete = att },
-                )
+            if (pdfs.isNotEmpty()) {
+                item(key = "pdfs") {
+                    AppCard {
+                        pdfs.forEachIndexed { i, att ->
+                            if (i > 0) RowDivider(inset = 68.dp)
+                            PdfRow(
+                                attachment = att,
+                                onOpen = { openPdf(context, vm.uriOf(att)) },
+                                onDelete = { toDelete = att },
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -309,7 +315,7 @@ fun TopicScreen(
                 TextButton(onClick = {
                     vm.deleteAttachment(att.id)
                     toDelete = null
-                }) { Text("Delete") }
+                }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = { TextButton(onClick = { toDelete = null }) { Text("Cancel") } },
         )
@@ -324,49 +330,42 @@ private fun StatusCard(
     onToggleRevised: () -> Unit,
     onToggleWeak: () -> Unit,
 ) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = if (tp.complete) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.surfaceContainer,
-        ),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    AppCard {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                if (tp.complete) Tag("Covered", Tone.Positive) else Tag("In progress", Tone.Neutral)
+                Spacer(Modifier.weight(1f))
                 Text(
-                    if (tp.complete) "Covered" else "In progress",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
+                    "${tp.done} / ${tp.total}",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
                 )
-                Text("${tp.done} / ${tp.total}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
-            LinearProgressIndicator(
-                progress = { tp.fraction },
-                modifier = Modifier.fillMaxWidth().height(6.dp),
-                strokeCap = StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-            )
+            AppProgressBar(tp.fraction)
             Text(
                 when {
                     tp.revisions.isNotEmpty() ->
                         "Revised ${tp.revisions.size}×, last ${relativeDay(tp.lastRevised!!, today)}"
-                    tp.complete -> "Not revised yet"
-                    else -> "Tick every subtopic to mark this topic covered"
+                    tp.complete -> "Covered. Mark a revision each time you go over it again."
+                    else -> "Tick every subtopic to mark this topic covered."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                FilledTonalButton(onClick = onToggleRevised, enabled = tp.complete || revisedToday) {
-                    Icon(
-                        if (revisedToday) Icons.Filled.Check else Icons.Filled.Refresh,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (revisedToday) "Revised today" else "Mark revised")
+                if (revisedToday) {
+                    OutlinedButton(onClick = onToggleRevised) {
+                        Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Revised today")
+                    }
+                } else {
+                    Button(onClick = onToggleRevised, enabled = tp.complete) {
+                        Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Mark revised")
+                    }
                 }
                 FilterChip(
                     selected = tp.weak,
@@ -375,10 +374,12 @@ private fun StatusCard(
                     leadingIcon = {
                         Icon(Icons.Filled.Warning, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize))
                     },
+                    shape = RoundedCornerShape(50),
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
-                        selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
-                        selectedLeadingIconColor = MaterialTheme.colorScheme.onErrorContainer,
+                        iconColor = MaterialTheme.colorScheme.tertiary,
+                        selectedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        selectedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        selectedLeadingIconColor = MaterialTheme.colorScheme.tertiary,
                     ),
                 )
             }
@@ -386,64 +387,87 @@ private fun StatusCard(
     }
 }
 
+@Composable
+private fun AddButton(label: String, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = RoundedCornerShape(14.dp),
+    ) {
+        Text("+ $label", fontWeight = FontWeight.SemiBold)
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Thumbnail(file: File, modifier: Modifier, onClick: () -> Unit, onLongClick: () -> Unit) {
     val image = rememberImage(file, maxSize = THUMB_SIZE)
+    val shape = RoundedCornerShape(14.dp)
     Box(
         modifier
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         contentAlignment = Alignment.Center,
     ) {
-        if (image != null) {
-            Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        } else {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        when (image) {
+            is ImageLoad.Ready -> Image(
+                image.bitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            ImageLoad.Loading -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            ImageLoad.Failed -> Icon(
+                Icons.Filled.Warning,
+                contentDescription = "Image can't be opened",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
 
 @Composable
 private fun PdfRow(attachment: Attachment, onOpen: () -> Unit, onDelete: () -> Unit) {
-    Column {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .clickable(onClick = onOpen)
-                .padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer,
         ) {
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-            ) {
-                Text(
-                    "PDF",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
-                )
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(attachment.displayName, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                val added = Instant.ofEpochMilli(attachment.addedAt).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
-                Text(
-                    "Added ${formatShortDay(added)}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Filled.Delete, contentDescription = "Delete ${attachment.displayName}")
-            }
+            Text(
+                "PDF",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+            )
         }
-        HorizontalDivider()
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(attachment.displayName, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val added = Instant.ofEpochMilli(attachment.addedAt).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
+            Text(
+                "Added ${formatShortDay(added)}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        IconButton(onClick = onDelete) {
+            Icon(
+                Icons.Filled.Delete,
+                contentDescription = "Delete ${attachment.displayName}",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

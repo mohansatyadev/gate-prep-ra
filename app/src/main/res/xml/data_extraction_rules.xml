@@ -1,19 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Android auto-backup. Cloud backup has a 25 MB limit per app and is skipped entirely when the
+   app is over it, so photos and PDFs stay out: progress (a few KB) is then always backed up.
+   Use Settings > Backup in the app to save files too.
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <exclude domain="file" path="attachments/" />
+        <exclude domain="file" path="attachments-old/" />
+        <exclude domain="file" path="camera/" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="file" path="attachments-old/" />
+        <exclude domain="file" path="camera/" />
     </device-transfer>
-    -->
 </data-extraction-rules>

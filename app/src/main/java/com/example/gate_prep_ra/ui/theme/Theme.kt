@@ -1,58 +1,64 @@
 package com.example.gate_prep_ra.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+private val WhiteGreen = lightColorScheme(
+    primary = Green700,
     onPrimary = Color.White,
+    primaryContainer = Green100,
+    onPrimaryContainer = Green900,
+    inversePrimary = Green400,
+    secondary = Green800,
     onSecondary = Color.White,
+    secondaryContainer = Green50,
+    onSecondaryContainer = Green900,
+    tertiary = Amber700,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    tertiaryContainer = Amber100,
+    onTertiaryContainer = Amber900,
+    error = Red600,
+    onError = Color.White,
+    errorContainer = Red100,
+    onErrorContainer = Red900,
+    background = Color.White,
+    onBackground = Ink,
+    surface = Color.White,
+    onSurface = Ink,
+    surfaceVariant = Mist2,
+    onSurfaceVariant = InkMuted,
+    surfaceTint = Color.White,
+    outline = LineStrong,
+    outlineVariant = Line,
+    surfaceBright = Color.White,
+    surfaceDim = Mist3,
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Mist,
+    surfaceContainer = Mist,
+    surfaceContainerHigh = Mist2,
+    surfaceContainerHighest = Mist3,
 )
 
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
+/** Always the white and green theme, whatever the phone's dark mode or wallpaper colours. */
 @Composable
-fun Gate_prep_raTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun Gate_prep_raTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = WhiteGreen,
         typography = Typography,
-        content = content
+        shapes = AppShapes,
+        content = content,
     )
 }

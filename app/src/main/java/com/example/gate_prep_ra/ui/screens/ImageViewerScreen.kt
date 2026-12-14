@@ -1,5 +1,6 @@
 package com.example.gate_prep_ra.ui.screens
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -25,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -40,8 +42,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.example.gate_prep_ra.data.Attachment
+import com.example.gate_prep_ra.ui.components.ImageLoad
 import com.example.gate_prep_ra.ui.components.rememberImage
 import java.io.File
 
@@ -59,6 +66,19 @@ fun ImageViewerScreen(
         LaunchedEffect(Unit) { onBack() }
         return
     }
+    // The rest of the app uses dark status bar icons on white; switch to light icons on black here.
+    val activity = LocalActivity.current
+    val view = LocalView.current
+    DisposableEffect(activity, view) {
+        val controller = activity?.window?.let { WindowCompat.getInsetsController(it, view) }
+        controller?.isAppearanceLightStatusBars = false
+        controller?.isAppearanceLightNavigationBars = false
+        onDispose {
+            controller?.isAppearanceLightStatusBars = true
+            controller?.isAppearanceLightNavigationBars = true
+        }
+    }
+
     val pager = rememberPagerState(initialPage = images.indexOfFirst { it.id == startId }.coerceAtLeast(0)) { images.size }
     var zoomed by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf<Attachment?>(null) }
@@ -169,11 +189,18 @@ private fun ZoomableImage(file: File, onZoomChange: (Boolean) -> Unit) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        if (image == null) {
+        if (image is ImageLoad.Loading) {
             CircularProgressIndicator(color = Color.White)
-        } else {
+        } else if (image is ImageLoad.Failed) {
+            Text(
+                "This image can't be opened.\nThe file may be missing or in an unsupported format.",
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(32.dp),
+            )
+        } else if (image is ImageLoad.Ready) {
             Image(
-                bitmap = image,
+                bitmap = image.bitmap,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

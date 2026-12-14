@@ -5,42 +5,40 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.gate_prep_ra.domain.SubjectProgress
 import com.example.gate_prep_ra.domain.TopicProgress
+import com.example.gate_prep_ra.ui.components.AppCard
+import com.example.gate_prep_ra.ui.components.AppProgressBar
+import com.example.gate_prep_ra.ui.components.AppTopBar
+import com.example.gate_prep_ra.ui.components.HeroCard
 import com.example.gate_prep_ra.ui.components.ProgressRing
+import com.example.gate_prep_ra.ui.components.SectionLabel
 import com.example.gate_prep_ra.ui.components.Tag
+import com.example.gate_prep_ra.ui.components.Tone
 import com.example.gate_prep_ra.ui.components.formatNumber
 import com.example.gate_prep_ra.ui.components.listPadding
 import com.example.gate_prep_ra.ui.components.percent
 import com.example.gate_prep_ra.ui.components.plural
 import com.example.gate_prep_ra.ui.components.relativeDay
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SubjectScreen(
     sp: SubjectProgress,
@@ -48,43 +46,54 @@ fun SubjectScreen(
     onBack: () -> Unit,
     onOpenTopic: (String) -> Unit,
 ) {
+    val listState = rememberLazyListState()
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(sp.subject.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
+            AppTopBar(
+                title = sp.subject.name,
+                subtitle = "${sp.subject.code}  ·  ${sp.subject.part}",
+                onBack = onBack,
+                scrolled = listState.canScrollBackward,
             )
         },
     ) { inner ->
         LazyColumn(
+            state = listState,
             contentPadding = listPadding(inner),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                        ProgressRing(sp.fraction, size = 72.dp, stroke = 8.dp) {
-                            Text(percent(sp.fraction), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            item(key = "hero") {
+                HeroCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        ProgressRing(
+                            sp.fraction,
+                            size = 84.dp,
+                            stroke = 9.dp,
+                            color = Color.White,
+                            track = Color.White.copy(alpha = 0.22f),
+                        ) {
+                            Text(percent(sp.fraction), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         }
-                        Spacer(Modifier.width(16.dp))
+                        Spacer(Modifier.width(20.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text("${sp.subject.part}  ·  ${sp.subject.code}", style = MaterialTheme.typography.labelMedium)
-                            Text("${sp.done} / ${sp.total} subtopics", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text("${sp.topicsComplete} / ${sp.topics.size} topics fully covered", style = MaterialTheme.typography.bodyMedium)
-                            sp.marks?.let { Text("≈ ${formatNumber(it)} marks", style = MaterialTheme.typography.bodyMedium) }
+                            Text("${sp.done} / ${sp.total} subtopics", style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                "${sp.topicsComplete} of ${sp.topics.size} topics fully covered",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White.copy(alpha = 0.92f),
+                            )
+                            sp.marks?.let {
+                                Text(
+                                    "Worth about ${formatNumber(it)} marks",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Color.White.copy(alpha = 0.92f),
+                                )
+                            }
                         }
                     }
                 }
             }
+            item(key = "topics-title") { SectionLabel("Topics") }
             items(sp.topics, key = { it.topic.id }) { tp ->
                 TopicCard(tp, today, onClick = { onOpenTopic(tp.topic.id) })
             }
@@ -94,45 +103,42 @@ fun SubjectScreen(
 
 @Composable
 private fun TopicCard(tp: TopicProgress, today: Long, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    AppCard(onClick = onClick) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                if (tp.complete) {
+                    Icon(
+                        Icons.Filled.CheckCircle,
+                        contentDescription = "Covered",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
+                Text(tp.topic.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Spacer(Modifier.width(12.dp))
                 Text(
-                    tp.topic.name,
+                    "${tp.done}/${tp.total}",
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
+                    fontWeight = FontWeight.Bold,
+                    color = if (tp.complete) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text("${tp.done}/${tp.total}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             }
-            LinearProgressIndicator(
-                progress = { tp.fraction },
-                modifier = Modifier.fillMaxWidth().height(6.dp),
-                strokeCap = StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-            )
-            val tags = topicTags(tp, today)
+            AppProgressBar(tp.fraction, height = 6.dp)
+            val tags = buildList {
+                if (tp.weak) add("Weak" to Tone.Warning)
+                if (tp.revisions.isNotEmpty()) {
+                    add("Revised ${tp.revisions.size}× · ${relativeDay(tp.lastRevised!!, today)}" to Tone.Positive)
+                } else if (tp.complete) {
+                    add("Not revised yet" to Tone.Neutral)
+                }
+                if (tp.attachmentCount > 0) add(plural(tp.attachmentCount, "file") to Tone.Neutral)
+            }
             if (tags.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    tags.forEach { it() }
+                    tags.forEach { (text, tone) -> Tag(text, tone) }
                 }
             }
         }
-    }
-}
-
-private fun topicTags(tp: TopicProgress, today: Long): List<@Composable () -> Unit> = buildList {
-    if (tp.complete) add {
-        Tag("Covered", container = MaterialTheme.colorScheme.primary, content = MaterialTheme.colorScheme.onPrimary)
-    }
-    if (tp.weak) add {
-        Tag("Weak", container = MaterialTheme.colorScheme.errorContainer, content = MaterialTheme.colorScheme.onErrorContainer)
-    }
-    if (tp.revisions.isNotEmpty()) add {
-        Tag("Revised ${tp.revisions.size}× · ${relativeDay(tp.lastRevised!!, today)}")
-    }
-    if (tp.attachmentCount > 0) add {
-        Tag(plural(tp.attachmentCount, "file"))
     }
 }

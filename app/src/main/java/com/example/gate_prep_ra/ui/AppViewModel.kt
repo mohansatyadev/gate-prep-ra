@@ -15,17 +15,21 @@ import com.example.gate_prep_ra.data.Syllabus
 import com.example.gate_prep_ra.data.Topic
 import com.example.gate_prep_ra.domain.Overview
 import com.example.gate_prep_ra.domain.Stats
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
+import java.time.Duration
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 class AppViewModel(private val repo: PrepRepository) : ViewModel() {
 
@@ -37,22 +41,41 @@ class AppViewModel(private val repo: PrepRepository) : ViewModel() {
     val overview: StateFlow<Overview> = combine(repo.state, today) { s, day -> Stats.compute(syllabus, s, day) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, Stats.compute(syllabus, repo.state.value, today.value))
 
-    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    // A channel holds messages until the screen collects them, so a result that arrives
+    // while the activity is being recreated (rotation, theme change) still gets shown.
+    private val _messages = Channel<String>(Channel.BUFFERED)
     /** One-off messages for the user (shown as toasts). */
-    val messages: SharedFlow<String> = _messages.asSharedFlow()
+    val messages: Flow<String> = _messages.receiveAsFlow()
 
-    /** Called on resume so "today" is right after midnight. */
+    init {
+        // Roll "today" over at midnight even if the app stays open on screen.
+        viewModelScope.launch {
+            while (true) {
+                val midnight = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault())
+                delay(Duration.between(ZonedDateTime.now(), midnight).toMillis().coerceAtLeast(0) + 1_000)
+                refreshToday()
+            }
+        }
+    }
+
+    /** Called on resume and at midnight so "today" is always the current date. */
     fun refreshToday() {
         today.value = LocalDate.now().toEpochDay()
     }
 
+    /** The current day, read fresh so a change is never dated to yesterday. */
+    private fun currentDay(): Long {
+        refreshToday()
+        return today.value
+    }
+
     fun setSubtopicCovered(subtopicId: String, covered: Boolean) =
-        repo.setCovered(subtopicId, covered, today.value)
+        repo.setCovered(subtopicId, covered, currentDay())
 
     fun setTopicCovered(topic: Topic, covered: Boolean) =
-        repo.setTopicCovered(topic, covered, today.value)
+        repo.setTopicCovered(topic, covered, currentDay())
 
-    fun toggleRevisedToday(topicId: String) = repo.toggleRevisedToday(topicId, today.value)
+    fun toggleRevisedToday(topicId: String) = repo.toggleRevisedToday(topicId, currentDay())
 
     fun setWeak(topicId: String, weak: Boolean) = repo.setWeak(topicId, weak)
 
@@ -78,7 +101,7 @@ class AppViewModel(private val repo: PrepRepository) : ViewModel() {
         viewModelScope.launch {
             val added = repo.importFiles(topicId, uris, kind)
             val failed = uris.size - added
-            if (failed > 0) _messages.tryEmit("Couldn't add $failed file(s)")
+            if (failed > 0) _messages.trySend("Couldn't add $failed file(s)")
         }
     }
 
@@ -88,7 +111,7 @@ class AppViewModel(private val repo: PrepRepository) : ViewModel() {
             return
         }
         viewModelScope.launch {
-            if (!repo.addCapturedPhoto(topicId, photo)) _messages.tryEmit("Photo wasn't saved")
+            if (!repo.addCapturedPhoto(topicId, photo)) _messages.trySend("Photo wasn't saved")
         }
     }
 
@@ -99,16 +122,16 @@ class AppViewModel(private val repo: PrepRepository) : ViewModel() {
     fun exportBackup(uri: Uri) {
         viewModelScope.launch {
             runCatching { repo.exportBackup(uri) }
-                .onSuccess { _messages.tryEmit("Backup saved with $it file(s)") }
-                .onFailure { _messages.tryEmit("Backup failed: ${it.message}") }
+                .onSuccess { _messages.trySend("Backup saved with $it file(s)") }
+                .onFailure { _messages.trySend("Backup failed: ${it.message}") }
         }
     }
 
     fun importBackup(uri: Uri) {
         viewModelScope.launch {
             runCatching { repo.importBackup(uri) }
-                .onSuccess { _messages.tryEmit("Backup restored") }
-                .onFailure { _messages.tryEmit("Restore failed: ${it.message}") }
+                .onSuccess { _messages.trySend("Backup restored") }
+                .onFailure { _messages.trySend("Restore failed: ${it.message}") }
         }
     }
 

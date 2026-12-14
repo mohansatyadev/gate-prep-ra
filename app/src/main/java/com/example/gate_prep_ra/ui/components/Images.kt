@@ -42,15 +42,23 @@ fun decodeScaled(file: File, maxSize: Int): Bitmap? = try {
     null
 }
 
-/** Loads an image off the main thread; null until ready or if it can't be read. */
+sealed interface ImageLoad {
+    data object Loading : ImageLoad
+    data object Failed : ImageLoad
+    data class Ready(val bitmap: ImageBitmap) : ImageLoad
+}
+
+/** Loads an image off the main thread, telling "still loading" apart from "can't be read". */
 @Composable
-fun rememberImage(file: File, maxSize: Int): ImageBitmap? {
+fun rememberImage(file: File, maxSize: Int): ImageLoad {
     val key = "${file.path}@$maxSize"
-    val image by produceState(initialValue = BitmapCache.get(key)?.asImageBitmap(), key) {
-        if (value == null) {
-            value = withContext(Dispatchers.IO) {
+    val initial = BitmapCache.get(key)?.let { ImageLoad.Ready(it.asImageBitmap()) } ?: ImageLoad.Loading
+    val image by produceState<ImageLoad>(initialValue = initial, key) {
+        if (value is ImageLoad.Loading) {
+            val bitmap = withContext(Dispatchers.IO) {
                 decodeScaled(file, maxSize)?.also { BitmapCache.put(key, it) }
-            }?.asImageBitmap()
+            }
+            value = bitmap?.let { ImageLoad.Ready(it.asImageBitmap()) } ?: ImageLoad.Failed
         }
     }
     return image

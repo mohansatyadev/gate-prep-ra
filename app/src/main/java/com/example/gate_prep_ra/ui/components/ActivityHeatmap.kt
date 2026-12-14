@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gate_prep_ra.domain.Activity
+import com.example.gate_prep_ra.ui.theme.HeatLevels
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
@@ -63,13 +64,26 @@ fun ActivityHeatmap(activity: Activity, today: Long, modifier: Modifier = Modifi
         val activeDays = activity.byDay.keys.count { it in firstDay..today }
 
         Column(verticalArrangement = Arrangement.spacedBy(GAP)) {
-            Text(
-                "Streak: ${plural(activity.currentStreak, "day")}  ·  Best: ${plural(activity.longestStreak, "day")}  ·  " +
-                    "Active ${plural(activeDays, "day")} in $weeks weeks",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 8.dp),
-            )
+            Row(Modifier.padding(bottom = 16.dp)) {
+                StatBlock(
+                    value = activity.currentStreak.toString(),
+                    label = "day streak",
+                    modifier = Modifier.weight(1f),
+                    valueColor = MaterialTheme.colorScheme.primary,
+                )
+                StatBlock(
+                    value = activity.longestStreak.toString(),
+                    label = "best streak",
+                    modifier = Modifier.weight(1f),
+                    valueColor = MaterialTheme.colorScheme.onSurface,
+                )
+                StatBlock(
+                    value = activeDays.toString(),
+                    label = "active days",
+                    modifier = Modifier.weight(1f),
+                    valueColor = MaterialTheme.colorScheme.onSurface,
+                )
+            }
 
             Row(Modifier.padding(start = DAY_LABEL_WIDTH + GAP), horizontalArrangement = Arrangement.spacedBy(GAP)) {
                 for (w in 0 until weeks) {
@@ -112,10 +126,10 @@ fun ActivityHeatmap(activity: Activity, today: Long, modifier: Modifier = Modifi
                                         .clip(CELL_SHAPE)
                                         .background(levelColor(level(total)))
                                         .then(
-                                            if (day == selected) {
-                                                Modifier.border(1.5.dp, MaterialTheme.colorScheme.onSurface, CELL_SHAPE)
-                                            } else {
-                                                Modifier
+                                            when (day) {
+                                                selected -> Modifier.border(1.5.dp, MaterialTheme.colorScheme.onSurface, CELL_SHAPE)
+                                                today -> Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, CELL_SHAPE)
+                                                else -> Modifier
                                             }
                                         )
                                         .clickable { selected = if (selected == day) null else day },
@@ -158,17 +172,7 @@ private fun level(total: Int): Int = when {
     else -> 4
 }
 
-@Composable
-private fun levelColor(level: Int): Color {
-    val scheme = MaterialTheme.colorScheme
-    return when (level) {
-        0 -> scheme.onSurface.copy(alpha = 0.08f)
-        1 -> scheme.primary.copy(alpha = 0.3f)
-        2 -> scheme.primary.copy(alpha = 0.55f)
-        3 -> scheme.primary.copy(alpha = 0.8f)
-        else -> scheme.primary
-    }
-}
+private fun levelColor(level: Int): Color = HeatLevels[level.coerceIn(0, HeatLevels.lastIndex)]
 
 private fun detailText(day: Long, activity: Activity): String {
     val date = LocalDate.ofEpochDay(day).format(detailFormat)
